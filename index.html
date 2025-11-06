@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your's Library - Smart Study Platform</title>
+    <link rel="icon" href="https://api.iconify.design/mdi:book-open-page-variant.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <i class="fas fa-book-open"></i>
+                <h1>Your's Library</h1>
+            </div>
+            <p class="header-description">Your Personal Study Companion</p>
+            <div class="header-buttons">
+                <a href="#stats" class="nav-link smooth-scroll">
+                    <i class="fas fa-chart-line"></i> Stats
+                </a>
+                <a href="#resources" class="nav-link smooth-scroll">
+                    <i class="fas fa-folder-open"></i> Resources
+                </a>
+               <a href="https://huggingface.co/spaces/deepset/autoquizzer">
+  <button class="quiz-generator-btn" id="quizGeneratorBtn">
+    <i class="fas fa-magic"></i> Quiz Generator
+  </button>
+</a>
+
+
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="upload-section" id="upload">
+            <div class="upload-card neumorphic">
+                <h2><i class="fas fa-cloud-upload-alt"></i> Upload Your PDF</h2>
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-file-pdf upload-icon"></i>
+                    <p>Drag & Drop your PDF here or click to browse</p>
+                    <input type="file" id="pdfInput" accept="application/pdf" hidden>
+                    <button class="btn-primary" onclick="document.getElementById('pdfInput').click()">
+                        Choose File
+                    </button>
+                </div>
+                <div id="fileInfo" class="file-info hidden"></div>
+            </div>
+
+            <div class="timer-section neumorphic">
+                <h2><i class="fas fa-clock"></i> Set Study Timer</h2>
+                <div class="timer-controls">
+                    <input type="number" id="timerInput" min="1" max="180" value="25" placeholder="Minutes">
+                    <button class="btn-start" id="startBtn">
+                        <i class="fas fa-play"></i> Start Session
+                    </button>
+                    <button class="btn-stop hidden" id="stopBtn">
+                        <i class="fas fa-stop"></i> Stop
+                    </button>
+                </div>
+                <div class="timer-display hidden" id="timerDisplay">
+                    <div class="time-remaining">
+                        <span id="timeLeft">00:00</span>
+                    </div>
+                    <div class="progress-ring">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="54" class="progress-ring-circle"></circle>
+                            <circle cx="60" cy="60" r="54" class="progress-ring-bar" id="progressBar"></circle>
+                        </svg>
+                    </div>
+                </div>
+                <button class="btn-focus" id="focusModeBtn">
+                    <i class="fas fa-shield-alt"></i> Activate Focus Mode
+                </button>
+                <div id="focusStatus" class="focus-status hidden"></div>
+            </div>
+        </section>
+
+        <section class="pdf-viewer-section hidden" id="pdfViewerSection">
+            <div class="viewer-controls">
+                <button class="btn-control" id="fullscreenBtn">
+                    <i class="fas fa-expand"></i> Fullscreen
+                </button>
+                <button class="btn-control" id="closeViewerBtn">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+            <iframe id="pdfViewer" class="pdf-viewer"></iframe>
+        </section>
+
+        <section class="stats-section" id="stats">
+            <div class="stats-card neumorphic glowing-stats">
+                <h2><i class="fas fa-fire"></i> Study Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <i class="fas fa-book stat-icon"></i>
+                        <div class="stat-content">
+                            <span class="stat-value" id="totalPdfs">0</span>
+                            <span class="stat-label">PDFs Studied</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-hourglass-half stat-icon"></i>
+                        <div class="stat-content">
+                            <span class="stat-value" id="totalTime">0</span>
+                            <span class="stat-label">Minutes Studied</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-calendar-check stat-icon"></i>
+                        <div class="stat-content">
+                            <span class="stat-value" id="streak">0</span>
+                            <span class="stat-label">Day Streak</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="resources-section" id="resources">
+            <h2 class="section-title"><i class="fas fa-star"></i> Quick Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-card neumorphic">
+                    <div class="resource-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Study Tips</h3>
+                    <p>Learn effective study techniques</p>
+                </div>
+                <div class="resource-card neumorphic">
+                    <div class="resource-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Focus Techniques</h3>
+                    <p>Improve concentration and retention</p>
+                </div>
+                <div class="resource-card neumorphic">
+                    <div class="resource-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Progress Tracking</h3>
+                    <p>Monitor your learning journey</p>
+                </div>
+                <div class="resource-card neumorphic">
+                    <div class="resource-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Smart Goals</h3>
+                    <p>Set and achieve study goals</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="popup-overlay hidden" id="popupOverlay">
+        <div class="popup neumorphic">
+            <div class="popup-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Session Complete!</h2>
+            <p>Great work! You've completed your study session.</p>
+            <button class="btn-primary" id="closePopupBtn">Continue</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 Your's Library. Built with focus and dedication.(TEAM-InnoVerse)</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
